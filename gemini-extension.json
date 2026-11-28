@@ -1,5 +1,5 @@
 {
   "name": "djlint",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Lints the HTML templates the agent edits with djLint and hands it the findings: Django, Jinja, Twig, Nunjucks, Handlebars, Go templates and more."
 }
