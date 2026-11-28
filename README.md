@@ -16,32 +16,44 @@ They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j
 
 The plugins need djLint 1.49 or newer on PATH, such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex and Copilot CLI run on the Node.js on PATH. Gemini CLI and OpenCode run theirs themselves.
 
-Claude Code:
+### Claude Code
+
+In a session:
 
 ```text
 /plugin marketplace add djlint/agent-plugins
 /plugin install djlint@djlint
 ```
 
-Codex, then trust the hook in `/hooks`:
+Claude Code doesn't update plugins from other marketplaces by itself. Turn on auto-update for the `djlint` marketplace in `/plugin`, or run `claude plugin update djlint@djlint`.
+
+### Codex
 
 ```bash
 codex plugin marketplace add djlint/agent-plugins
 codex plugin add djlint@djlint
 ```
 
-GitHub Copilot CLI:
+Codex runs the hook only after you trust it in `/hooks`, and asks again after each update. To update, run `codex plugin marketplace upgrade djlint`, then `codex plugin add djlint@djlint`.
+
+### GitHub Copilot CLI
 
 ```bash
 copilot plugin marketplace add djlint/agent-plugins
 copilot plugin install djlint@djlint
 ```
 
-Gemini CLI:
+To update, run `copilot plugin update djlint`.
+
+### Gemini CLI
 
 ```bash
 gemini extensions install https://github.com/djlint/agent-plugins
 ```
+
+To update, run `gemini extensions update djlint`.
+
+### OpenCode
 
 OpenCode 2:
 
@@ -49,13 +61,22 @@ OpenCode 2:
 opencode plugin add github:djlint/agent-plugins#main
 ```
 
-OpenCode 1, in `opencode.json`:
+OpenCode 1 and its forks, such as Kilo Code, take it in `opencode.json`:
 
 ```json
 { "plugin": ["github:djlint/agent-plugins#main"] }
 ```
 
-The [djLint docs](https://djlint.com/docs/integrations/#coding-agents) cover updating, and the other agents.
+It updates from the `main` branch by itself.
+
+### Other agents
+
+Agents that work in an editor, such as the ones of Cursor, Windsurf or Zed, or Copilot in VS Code, see the findings of the editor's djLint extension. The [djLint docs](https://djlint.com/docs/integrations/#coding-agents) show how to set up Crush and Aider, which need no plugin.
+
+## Troubleshooting
+
+- Run `djlint --lint` on the template from the folder you start the agent in. When that finds nothing, the plugin has nothing to report, and when it fails, the plugin fails the same way.
+- Claude Code lists a language server that didn't start in the Errors tab of `/plugin`. It hands the model the findings on an edit with the result of the next tool call.
 
 ## License
 
