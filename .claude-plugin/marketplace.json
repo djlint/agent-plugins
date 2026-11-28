@@ -6,7 +6,7 @@
     {
       "name": "djlint",
       "source": "./plugins/djlint",
-      "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+      "description": "Lints the HTML templates the agent edits with djLint and hands it the findings: Django, Jinja, Twig, Nunjucks, Handlebars, Go templates and more.",
       "category": "development"
     }
   ]

@@ -1,6 +1,6 @@
 # djLint for coding agents
 
-Plugins that hand a coding agent the findings of [djLint](https://djlint.com) on the HTML templates it edits, so that it fixes them before it moves on, without being told to run a linter.
+Plugins that hand an AI coding agent the findings of [djLint](https://djlint.com) on the HTML templates it edits, so that it fixes them before it moves on, without being told to run a linter. djLint lints Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako templates.
 
 | Agent              | How the findings reach it                                                                                                                                      |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |

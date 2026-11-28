@@ -2,7 +2,28 @@
   "name": "djlint-agent-plugins",
   "version": "0.2.0",
   "private": true,
-  "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+  "description": "Lints the HTML templates the agent edits with djLint and hands it the findings: Django, Jinja, Twig, Nunjucks, Handlebars, Go templates and more.",
+  "keywords": [
+    "agent-skills",
+    "angular",
+    "django",
+    "djlint",
+    "go-templates",
+    "handlebars",
+    "html",
+    "jinja",
+    "linter",
+    "liquid",
+    "lsp",
+    "mustache",
+    "nunjucks",
+    "templates",
+    "twig"
+  ],
+  "homepage": "https://djlint.com/docs/integrations/#coding-agents",
+  "bugs": {
+    "url": "https://github.com/djlint/agent-plugins/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
