@@ -1,6 +1,6 @@
 {
   "name": "djlint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
   "author": { "name": "djLint", "url": "https://djlint.com" },
   "homepage": "https://djlint.com/docs/integrations/#coding-agents",
