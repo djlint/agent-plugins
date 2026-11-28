@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "type": "command",
+        "matcher": "apply_patch|create|edit",
+        "command": "node \"${PLUGIN_ROOT}/scripts/hook.mjs\" copilot",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

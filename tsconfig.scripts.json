@@ -1,0 +1,13 @@
+// The scripts of the plugins, which run on the Node the user has, as old as the one djLint's npm launcher takes.
+{
+  "extends": ["@tsconfig/strictest/tsconfig.json", "@tsconfig/node16/tsconfig.json"],
+  "include": ["plugins", "reset.d.ts"],
+  "compilerOptions": {
+    "noEmit": true,
+    "checkJs": true,
+    // Object.hasOwn and Array.prototype.at came in Node 16.9, with the rest of ES2022 after it.
+    "lib": ["es2021", "es2022.array", "es2022.object"],
+    "types": ["node16"],
+    "verbatimModuleSyntax": true
+  }
+}

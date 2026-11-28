@@ -1,0 +1,34 @@
+{
+  "name": "djlint",
+  "displayName": "djLint",
+  "version": "0.1.0",
+  "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+  "author": { "name": "djLint", "url": "https://djlint.com" },
+  "homepage": "https://djlint.com/docs/integrations/#coding-agents",
+  "repository": "https://github.com/djlint/agent-plugins",
+  "license": "MIT",
+  "keywords": ["djlint", "linter", "html", "templates", "django", "jinja"],
+  "lspServers": {
+    "djlint": {
+      "command": "djlint",
+      "args": ["--lsp"],
+      "extensionToLanguage": {
+        ".gohtml": "gohtml",
+        ".gotmpl": "gotmpl",
+        ".handlebars": "handlebars",
+        ".hbs": "handlebars",
+        ".htm": "html",
+        ".html": "html",
+        ".j2": "jinja",
+        ".jinja": "jinja",
+        ".jinja2": "jinja",
+        ".liquid": "liquid",
+        ".mako": "mako",
+        ".mustache": "mustache",
+        ".njk": "nunjucks",
+        ".tera": "tera",
+        ".twig": "twig"
+      }
+    }
+  }
+}
