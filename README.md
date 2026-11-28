@@ -1,0 +1,1 @@
+# djLint for coding agents
