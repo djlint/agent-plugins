@@ -24,5 +24,4 @@ npm test
 ## Checklist
 
 - [ ] New behavior has tests.
-- [ ] A change users get bumps `version` in every manifest, so that the agents update the plugin.
 - [ ] `README.md` matches any change to what the plugins do or need.
