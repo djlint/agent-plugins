@@ -16,7 +16,7 @@ They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j
 
 ## Installation
 
-The plugins need djLint 1.49 or newer on PATH, such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex and Copilot CLI run on the Node.js on PATH. Gemini CLI and OpenCode run theirs themselves.
+The plugins need djLint 1.49 or newer on PATH, such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex, Copilot CLI and Gemini CLI run on the Node.js on PATH, which Gemini CLI needs anyway. OpenCode runs its plugin itself.
 
 ### Claude Code
 
@@ -27,7 +27,12 @@ In a session:
 /plugin install djlint@djlint
 ```
 
-Claude Code doesn't update plugins from other marketplaces by itself. Turn on auto-update for the `djlint` marketplace in `/plugin`, or run `claude plugin update djlint@djlint`.
+Claude Code doesn't update plugins from other marketplaces by itself. Turn on auto-update for the `djlint` marketplace in `/plugin`, or update it from your shell:
+
+```bash
+claude plugin marketplace update djlint
+claude plugin update djlint@djlint
+```
 
 ### Codex
 
@@ -36,7 +41,7 @@ codex plugin marketplace add djlint/agent-plugins
 codex plugin add djlint@djlint
 ```
 
-Codex runs the hook only after you trust it in `/hooks`, and asks again after each update. To update, run `codex plugin marketplace upgrade djlint`, then `codex plugin add djlint@djlint`.
+Codex runs the hook only after you trust it in `/hooks`, and asks again after each update. To update, run `codex plugin marketplace upgrade djlint`.
 
 ### GitHub Copilot CLI
 
