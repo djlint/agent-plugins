@@ -85,3 +85,11 @@ test("every hook runs the script for its agent", () => {
     assert.equal(manifests[agent]["hooks"], `./hooks/${agent}.json`);
   }
 });
+
+test("Gemini CLI gets the same skill as the plugin", () => {
+  // Gemini CLI reads skills from the root of the extension, which is the repository.
+  assert.equal(
+    readFileSync(path.join(repo, "skills", "djlint", "SKILL.md"), "utf8"),
+    readFileSync(path.join(plugin, "skills", "djlint", "SKILL.md"), "utf8"),
+  );
+});
