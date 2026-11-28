@@ -10,6 +10,8 @@ Plugins that hand a coding agent the findings of [djLint](https://djlint.com) on
 | Gemini CLI         | The same hook, in an extension.                                                                                                                                |
 | OpenCode           | A plugin that does the same in OpenCode 1 and 2, and in forks of OpenCode such as Kilo Code.                                                                   |
 
+The plugins of Claude Code, Codex, Copilot CLI and Gemini CLI also bring a [djLint skill](skills/djlint/SKILL.md). It tells the agent how to run djLint when no findings arrive, look a rule up, silence a finding and when to leave the formatting alone.
+
 They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j2`, `.njk`, `.twig`, `.hbs`, `.handlebars`, `.mustache`, `.liquid`, `.gotmpl`, `.gohtml`, `.tera` and `.mako`. djLint reads the project's [configuration](https://djlint.com/docs/configuration/) as usual, so set the `profile` of your templates there.
 
 ## Installation
@@ -69,9 +71,55 @@ OpenCode 1 and its forks, such as Kilo Code, take it in `opencode.json`:
 
 It updates from the `main` branch by itself.
 
+### Crush
+
+Crush needs no plugin: it runs the language server from `crush.json`, and shows the agent its findings after each edit.
+
+```json
+{
+  "lsp": {
+    "djlint": {
+      "command": "djlint",
+      "args": ["--lsp"],
+      "filetypes": [
+        "html",
+        "htm",
+        "jinja",
+        "jinja2",
+        "j2",
+        "njk",
+        "twig",
+        "hbs",
+        "handlebars",
+        "mustache",
+        "liquid",
+        "gotmpl",
+        "gohtml",
+        "tera",
+        "mako"
+      ]
+    }
+  }
+}
+```
+
+### Aider
+
+Aider needs no plugin either: it lints the files it edits and hands the model what the linter prints. To lint HTML files with djLint:
+
+```bash
+aider --lint-cmd "html: djlint --lint"
+```
+
 ### Other agents
 
-Agents that work in an editor, such as the ones of Cursor, Windsurf or Zed, or Copilot in VS Code, see the findings of the editor's djLint extension. The [djLint docs](https://djlint.com/docs/integrations/#coding-agents) show how to set up Crush and Aider, which need no plugin.
+Agents that work in an editor, such as the ones of Cursor, Windsurf or Zed, or Copilot in VS Code, see the findings of the editor's djLint extension: [djlint-vscode](https://github.com/djlint/djlint-vscode), from Open VSX in editors built on VS Code, or [djlint-zed](https://github.com/djlint/djlint-zed).
+
+Other agents get no findings by themselves, but most of them read [Agent Skills](https://agentskills.io): Kimi Code, Qwen Code, ZCode, Factory Droid, Junie, Amp, Goose, Cline, Devin and many more. The djLint skill has them lint the templates they edit. Install it, in OpenCode too, with:
+
+```bash
+npx skills add djlint/agent-plugins
+```
 
 ## Troubleshooting
 
