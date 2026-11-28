@@ -1,0 +1,11 @@
+{
+  "extends": ["@tsconfig/strictest/tsconfig.json", "@tsconfig/node26/tsconfig.json"],
+  "include": ["."],
+  "exclude": ["plugins"],
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "checkJs": true,
+    "verbatimModuleSyntax": true
+  }
+}

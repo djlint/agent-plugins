@@ -1,0 +1,36 @@
+{
+  "name": "djlint-agent-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djlint/agent-plugins.git"
+  },
+  "files": [
+    "plugins/djlint/scripts/lint.mjs",
+    "plugins/djlint/scripts/opencode.mjs"
+  ],
+  "type": "module",
+  "exports": {
+    "./server": "./plugins/djlint/scripts/opencode.mjs"
+  },
+  "scripts": {
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@total-typescript/ts-reset": "0.6.1",
+    "@tsconfig/node16": "16.1.10",
+    "@tsconfig/node26": "26.0.2",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "26.6.10",
+    "@types/node16": "npm:@types/node@16.18.126",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2008",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "djlint",
+  "description": "djLint for coding agents: findings on the HTML templates the agent edits.",
+  "owner": { "name": "djLint", "url": "https://djlint.com" },
+  "plugins": [
+    {
+      "name": "djlint",
+      "source": "./plugins/djlint",
+      "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+      "category": "development"
+    }
+  ]
+}

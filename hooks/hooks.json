@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "AfterTool": [
+      {
+        "matcher": "^(write_file|replace)$",
+        "hooks": [
+          {
+            "name": "djlint",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}plugins${/}djlint${/}scripts${/}hook.mjs\" gemini",
+            "timeout": 30000,
+            "description": "Lints the templates the agent wrote or edited with djLint."
+          }
+        ]
+      }
+    ]
+  }
+}

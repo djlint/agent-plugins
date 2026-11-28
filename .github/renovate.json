@@ -1,0 +1,68 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "branchTopic": "{{{depNameSanitized}}}-{{{newMajor}}}{{#if separateMinorPatch}}{{#if isPatch}}.{{{newMinor}}}{{/if}}{{/if}}{{#if separateMultipleMinor}}{{#if isMinor}}.{{{newMinor}}}{{/if}}{{/if}}.x",
+  "configMigration": true,
+  "dependencyDashboard": { "enabled": false },
+  "extends": [
+    "config:recommended",
+    ":disableRateLimiting",
+    ":pinDevDependencies",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["at any time"] },
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The hook's npm package and the mirror's tag are one oxfmt version, so they go in one pull request",
+      "matchPackageNames": ["oxfmt", "oxc-project/mirrors-oxfmt"],
+      "groupName": "oxfmt"
+    },
+    {
+      "description": "oxlint-tsgolint is made for an oxlint version, so the two go in one pull request",
+      "matchPackageNames": ["oxlint", "oxlint-tsgolint"],
+      "groupName": "oxlint"
+    },
+    {
+      "description": "A minor update of a stable version keeps compatibility, and CI checks it",
+      "matchCurrentVersion": "!/^0/",
+      "matchUpdateTypes": ["minor"],
+      "automerge": true
+    },
+    {
+      "description": "Patches, replacements and lock file maintenance change nothing on purpose, and CI checks them",
+      "matchUpdateTypes": ["lockFileMaintenance", "patch", "replacement"],
+      "automerge": true
+    },
+    {
+      "description": "The dev tools run only in development and CI, which checks them",
+      "matchDepTypes": ["devDependencies"],
+      "matchManagers": ["npm"],
+      "automerge": true
+    },
+    {
+      "description": "CI checks the actions and hooks it runs",
+      "matchManagers": ["github-actions", "pre-commit"],
+      "automerge": true
+    },
+    {
+      "description": "A new Node is reviewed by hand, in one pull request with its types and tsconfig base. Node versioning holds Node and its types back until the major version reaches LTS. The base is a replacement from Renovate's list, which learns of a new one on its own schedule. Renovate never groups a replacement, so the branch topic puts it in the branch of the group's majors",
+      "matchPackageNames": ["node", "@types/node", "/^@tsconfig/node\\d+$/"],
+      "matchUpdateTypes": ["major", "replacement"],
+      "groupName": "node",
+      "branchTopic": "major-node",
+      "automerge": false,
+      "prBodyNotes": [
+        "Merge once this PR moves both Node and `@tsconfig/node<major>`. If the base is missing, replace it by hand in package.json and in the `extends` of tsconfig.node.json, then run `npm install`."
+      ]
+    },
+    {
+      "description": "The scripts of the plugins are checked against the oldest Node that djLint's npm launcher runs on, so their types and tsconfig base stay on that Node",
+      "matchDepNames": ["@types/node16", "@tsconfig/node16"],
+      "matchUpdateTypes": ["major", "replacement"],
+      "enabled": false
+    }
+  ],
+  "pre-commit": { "enabled": true },
+  "rollbackPrs": true,
+  "semanticCommits": "enabled"
+}

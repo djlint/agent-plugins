@@ -1,0 +1,11 @@
+{
+  "name": "djlint",
+  "version": "0.1.0",
+  "description": "Lints the HTML templates the agent edits with djLint and hands it the findings.",
+  "author": { "name": "djLint", "url": "https://djlint.com" },
+  "homepage": "https://djlint.com/docs/integrations/#coding-agents",
+  "repository": "https://github.com/djlint/agent-plugins",
+  "license": "MIT",
+  "keywords": ["djlint", "linter", "html", "templates", "django", "jinja"],
+  "hooks": "./hooks/copilot.json"
+}
