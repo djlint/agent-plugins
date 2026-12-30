@@ -8,10 +8,6 @@ contact_links:
   - name: 📖 Documentation
     url: https://github.com/djlint/agent-plugins#readme
     about: What the plugins do and what they need.
-  - name: 💬 Discord Server
-    url: https://discord.gg/taghAqebzU
-    about: >-
-      Chat with the community, ask questions and learn about best practices.
   - name: 🔒 Report a security vulnerability
     url: https://github.com/djlint/agent-plugins/security/advisories/new
     about: Report it privately instead of opening a public issue.
