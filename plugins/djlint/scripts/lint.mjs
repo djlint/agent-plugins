@@ -19,8 +19,10 @@ export const TEMPLATE_EXTENSIONS = new Set([
   ".mako",
   ".mustache",
   ".njk",
+  ".pt",
   ".tera",
   ".twig",
+  ".zpt",
 ]);
 
 // Enough to go on with, while a template full of one finding doesn't flood the context of the model.
