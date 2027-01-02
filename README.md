@@ -16,7 +16,7 @@ They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j
 
 ## Installation
 
-The plugins need djLint 1.49 or newer on PATH, such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex, Copilot CLI and Gemini CLI run on the Node.js on PATH, which Gemini CLI needs anyway. OpenCode runs its plugin itself.
+The plugins need djLint 1.49 or newer on PATH (1.56 for the `chameleon` profile), such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex, Copilot CLI and Gemini CLI run on the Node.js on PATH, which Gemini CLI needs anyway. OpenCode runs its plugin itself.
 
 ### Claude Code
 
