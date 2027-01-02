@@ -1,6 +1,6 @@
 ---
 name: djlint
-description: Lints and formats HTML templates with djLint (Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama, Mako). Use when editing such templates, when djLint findings with codes like H025, T003, D018 or J018 come up, or when asked to run, configure or silence djLint.
+description: Lints and formats HTML templates with djLint (Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama, Mako, Chameleon). Use when editing such templates, when djLint findings with codes like H025, T003, D018 or J018 come up, or when asked to run, configure or silence djLint.
 ---
 
 # djLint

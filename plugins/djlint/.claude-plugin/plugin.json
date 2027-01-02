@@ -43,8 +43,10 @@
         ".mako": "mako",
         ".mustache": "mustache",
         ".njk": "nunjucks",
+        ".pt": "chameleon",
         ".tera": "tera",
-        ".twig": "twig"
+        ".twig": "twig",
+        ".zpt": "chameleon"
       }
     }
   }

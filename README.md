@@ -1,6 +1,6 @@
 # djLint for coding agents
 
-Plugins that hand an AI coding agent the findings of [djLint](https://djlint.com) on the HTML templates it edits, so that it fixes them before it moves on, without being told to run a linter. djLint lints Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako templates.
+Plugins that hand an AI coding agent the findings of [djLint](https://djlint.com) on the HTML templates it edits, so that it fixes them before it moves on, without being told to run a linter. djLint lints Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama, Mako and Chameleon templates.
 
 | Agent              | How the findings reach it                                                                                                                                      |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,11 +12,11 @@ Plugins that hand an AI coding agent the findings of [djLint](https://djlint.com
 
 The plugins of Claude Code, Codex, Copilot CLI and Gemini CLI also bring a [djLint skill](skills/djlint/SKILL.md). It tells the agent how to run djLint when no findings arrive, look a rule up, silence a finding and when to leave the formatting alone.
 
-They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j2`, `.njk`, `.twig`, `.hbs`, `.handlebars`, `.mustache`, `.liquid`, `.gotmpl`, `.gohtml`, `.tera` and `.mako`. djLint reads the project's [configuration](https://djlint.com/docs/configuration/) as usual, so set the `profile` of your templates there.
+They lint files with these extensions: `.html`, `.htm`, `.jinja`, `.jinja2`, `.j2`, `.njk`, `.twig`, `.hbs`, `.handlebars`, `.mustache`, `.liquid`, `.gotmpl`, `.gohtml`, `.tera`, `.mako`, `.pt` and `.zpt`. djLint reads the project's [configuration](https://djlint.com/docs/configuration/) as usual, so set the `profile` of your templates there.
 
 ## Installation
 
-The plugins need djLint 1.49 or newer on PATH, such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex, Copilot CLI and Gemini CLI run on the Node.js on PATH, which Gemini CLI needs anyway. OpenCode runs its plugin itself.
+The plugins need djLint 1.49 or newer on PATH (1.56 for the `chameleon` profile), such as one from `uv tool install djlint`, pipx, Homebrew or `npm i -g djlint`, or the one in the project's virtual environment if you start the agent with it active. The hooks of Codex, Copilot CLI and Gemini CLI run on the Node.js on PATH, which Gemini CLI needs anyway. OpenCode runs its plugin itself.
 
 ### Claude Code
 
@@ -101,7 +101,9 @@ Crush needs no plugin: it runs the language server from `crush.json`, and shows 
         "gotmpl",
         "gohtml",
         "tera",
-        "mako"
+        "mako",
+        "pt",
+        "zpt"
       ]
     }
   }

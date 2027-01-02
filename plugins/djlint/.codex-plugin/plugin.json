@@ -27,7 +27,7 @@
   "interface": {
     "displayName": "djLint",
     "shortDescription": "Lint the HTML templates Codex edits",
-    "longDescription": "After each edit, a hook lints the HTML templates Codex changed with djLint and adds the findings to the result of the edit, so that Codex fixes them right away. A skill tells it how to look a rule up and silence a finding. Supports Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama and Mako, with djLint on PATH.",
+    "longDescription": "After each edit, a hook lints the HTML templates Codex changed with djLint and adds the findings to the result of the edit, so that Codex fixes them right away. A skill tells it how to look a rule up and silence a finding. Supports Django, Jinja, Twig, Nunjucks, Handlebars, Mustache, Liquid, Go templates, Angular, Tera, Askama, Mako and Chameleon, with djLint on PATH.",
     "developerName": "djLint",
     "category": "Developer Tools",
     "websiteURL": "https://djlint.com",
